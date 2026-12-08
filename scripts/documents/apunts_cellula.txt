@@ -1,0 +1,19 @@
+LA CÈL·LULA (apunts de Biologia)
+
+1. Teoria cel·lular
+Tots els éssers vius estan formats per una o més cèl·lules. La cèl·lula és la unitat estructural i funcional dels éssers vius, i tota cèl·lula prové d'una altra cèl·lula preexistent.
+
+2. Tipus de cèl·lules
+- Cèl·lula procariota: no té nucli definit; el material genètic és al citoplasma, en una zona anomenada nucleoide. Exemple: els bacteris.
+- Cèl·lula eucariota: té un nucli envoltat per una membrana nuclear. Exemples: cèl·lules animals, vegetals i de fongs.
+
+3. Parts de la cèl·lula eucariota
+- Membrana plasmàtica: separa la cèl·lula del medi i controla l'entrada i la sortida de substàncies.
+- Citoplasma: medi intern on hi ha els orgànuls.
+- Nucli: conté l'ADN i dirigeix l'activitat de la cèl·lula.
+- Mitocondris: hi té lloc la respiració cel·lular, que obté energia (ATP) a partir de la glucosa.
+- Ribosomes: fabriquen proteïnes.
+- Reticle endoplasmàtic i aparell de Golgi: fabriquen, modifiquen i transporten substàncies.
+
+4. Diferències entre la cèl·lula animal i la vegetal
+La cèl·lula vegetal té paret cel·lular de cel·lulosa, cloroplasts (on es fa la fotosíntesi) i un vacúol gran. La cèl·lula animal no té paret cel·lular ni cloroplasts, i té centrosoma.

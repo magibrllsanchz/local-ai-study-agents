@@ -1,0 +1,5 @@
+# Els fitxers .bat han de tenir salts de línia de Windows (CRLF)
+*.bat text eol=crlf
+# Fitxers binaris: Git no els ha de modificar mai
+*.pdf binary
+*.png binary

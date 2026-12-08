@@ -1,0 +1,15 @@
+# Tema visual de la interfície (estil net, inspirat en les aplicacions de Google).
+[theme]
+base = "light"
+primaryColor = "#1a73e8"              # blau d'accent (botons, enllaços)
+backgroundColor = "#ffffff"           # fons blanc
+secondaryBackgroundColor = "#f1f3f4"  # gris molt suau (barra lateral, caixes)
+textColor = "#202124"                 # gris fosc per al text
+# Tipografia del sistema (Segoe UI a Windows): no es descarrega res d'internet.
+font = "Segoe UI, Roboto, sans-serif"
+
+[client]
+toolbarMode = "minimal"               # amaga opcions de desenvolupador
+
+[browser]
+gatherUsageStats = false              # no envia estadístiques d'ús a Streamlit

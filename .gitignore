@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dades generades pel programa (historial, registres, documents)
+data/
+
+# Mermaid es descarrega amb scripts/get_mermaid.py (no es puja a GitHub)
+static/
+
+# Resultats de les proves (es generen a cada ordinador).
+proves/
+
+# Notes de treball locals.
+CLAUDE.md
