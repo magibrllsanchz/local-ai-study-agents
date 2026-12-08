@@ -87,12 +87,13 @@ Double-click **`iniciar.bat`**. The app opens in your browser (http://localhost:
 - **Attach notes:** press the **+** button in the text box and choose a TXT or PDF file. If the document is too long for the model, only the first part is used and the app tells you. Scanned PDFs (made of images) can't be read.
 - **While it works**, you'll see which specialists the orchestrator chose and the state of each one (waiting, working, done). On a computer without a dedicated graphics card, an answer can take between 30 seconds and 3 minutes.
 - **Answering a quiz:** write one answer per line, for example `1-a`, `2-c` and, for open questions, `4: your answer`.
+- **Model:** the program detects the models you have installed in Ollama, and the sidebar has a selector to choose which one the agents use.
 - **New chat** (sidebar) clears the conversation and starts again.
 - **Activity log** (sidebar) shows every request, with the agents involved and how long they took. It is saved in `data/activity_log.jsonl`.
 
 ## Choosing another model
 
-All agents use the same model. The default is `qwen3.5:4b`, the model used for testing, chosen for a computer with 16 GB of RAM and no dedicated graphics card. But you can use **any model installed in Ollama**:
+All agents use the same model. The default is `qwen3.5:4b`, the model used for testing, chosen for a computer with 16 GB of RAM and no dedicated graphics card. But you can use **any model installed in Ollama**: the program detects all the ones you have and lists them in the **Model** selector in the sidebar. If you want a new one:
 
 1. Download it, for example: `ollama pull gemma3:4b` (the model list is at https://ollama.com/library).
 2. In the app, choose it in the **Model** drop-down in the sidebar. Changing the model starts a new chat.

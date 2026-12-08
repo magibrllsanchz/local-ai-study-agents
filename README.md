@@ -87,12 +87,13 @@ Fes doble clic a **`iniciar.bat`**. S'obrirà l'aplicació al navegador (http://
 - **Mentre treballa**, veuràs quins especialistes ha triat l'orquestrador i en quin estat és cadascun (en espera, treballant, fet). En un ordinador sense gràfica dedicada, una resposta pot tardar entre 30 segons i 3 minuts.
 - **Respondre un test:** escriu una resposta per línia, per exemple `1-a`, `2-c` i, per a les preguntes obertes, `4: la teva resposta`.
 - **Idioma:** clica la bandera de dalt de la barra lateral i tria català, castellà o anglès. Canvia la interfície i l'idioma de les respostes dels agents. Per defecte és el català.
+- **Model:** el programa detecta els models que tens instal·lats a Ollama i, a la barra lateral, hi ha un selector per triar quin fan servir els agents.
 - **Conversa nova** (barra lateral) esborra la conversa i comença de zero.
 - **Registre d'activitat** (barra lateral) mostra totes les peticions, amb els agents que hi han intervingut i el temps que han tardat. Es guarda a `data/activity_log.jsonl`.
 
 ## Com triar un altre model
 
-Tots els agents fan servir el mateix model. Per defecte és `qwen3.5:4b`, el model amb què s'han fet les proves, triat per a un ordinador de 16 GB de RAM sense gràfica dedicada. Però pots fer servir **qualsevol model instal·lat a Ollama**:
+Tots els agents fan servir el mateix model. Per defecte és `qwen3.5:4b`, el model amb què s'han fet les proves, triat per a un ordinador de 16 GB de RAM sense gràfica dedicada. Però pots fer servir **qualsevol model instal·lat a Ollama**: el programa detecta tots els que tens i els mostra al selector **Model** de la barra lateral. Si en vols un de nou:
 
 1. Baixa'l, per exemple: `ollama pull gemma3:4b` (la llista de models és a https://ollama.com/library).
 2. A l'aplicació, tria'l al desplegable **Model** de la barra lateral. Canviar de model reinicia la conversa.

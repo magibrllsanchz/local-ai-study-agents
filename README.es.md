@@ -83,12 +83,13 @@ Haz doble clic en **`iniciar.bat`**. La aplicación se abrirá en el navegador (
 - **Adjuntar apuntes:** pulsa el botón **+** del cuadro de texto y elige un archivo TXT o PDF. Si el documento es demasiado largo para el modelo, solo se usa la primera parte y la aplicación te avisa. Los PDF escaneados (hechos de imágenes) no se pueden leer.
 - **Mientras trabaja**, verás qué especialistas ha elegido el orquestador y en qué estado está cada uno (en espera, trabajando, hecho). En un ordenador sin tarjeta gráfica dedicada, una respuesta puede tardar entre 30 segundos y 3 minutos.
 - **Responder un test:** escribe una respuesta por línea, por ejemplo `1-a`, `2-c` y, para las preguntas abiertas, `4: tu respuesta`.
+- **Modelo:** el programa detecta los modelos que tienes instalados en Ollama y, en la barra lateral, hay un selector para elegir cuál usan los agentes.
 - **Nueva conversación** (barra lateral) borra la conversación y empieza de cero.
 - **Registro de actividad** (barra lateral) muestra todas las peticiones, con los agentes que han intervenido y el tiempo que han tardado. Se guarda en `data/activity_log.jsonl`.
 
 ## Cómo elegir otro modelo
 
-Todos los agentes usan el mismo modelo. Por defecto es `qwen3.5:4b`, el modelo con el que se han hecho las pruebas, elegido para un ordenador de 16 GB de RAM sin tarjeta gráfica dedicada. Pero puedes usar **cualquier modelo instalado en Ollama**:
+Todos los agentes usan el mismo modelo. Por defecto es `qwen3.5:4b`, el modelo con el que se han hecho las pruebas, elegido para un ordenador de 16 GB de RAM sin tarjeta gráfica dedicada. Pero puedes usar **cualquier modelo instalado en Ollama**: el programa detecta todos los que tienes y los muestra en el selector **Modelo** de la barra lateral. Si quieres uno nuevo:
 
 1. Descárgalo, por ejemplo: `ollama pull gemma3:4b` (la lista de modelos está en https://ollama.com/library).
 2. En la aplicación, elígelo en el desplegable **Modelo** de la barra lateral. Cambiar de modelo reinicia la conversación.
