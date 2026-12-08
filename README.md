@@ -1,10 +1,10 @@
 # Agents d'estudi
 
+**Català** · [Español](README.es.md) · [English](README.en.md)
+
 Agents d'IA locals per ajudar a estudiar.
 
 Sistema d'intel·ligència artificial local basat en una arquitectura multiagent, amb diferents agents especialitzats que col·laboren entre si per facilitar i millorar el procés d'estudi dels estudiants. Desenvolupat amb models de llenguatge locals i dissenyat per oferir eines d'aprenentatge de manera privada i personalitzada.
-
-Local multi-agent AI study assistant: an orchestrator chooses between a tutor, an examiner, a diagram maker and a text corrector to help you study. Runs locally with Ollama and open models (default: qwen3.5:4b), so your questions and notes stay on your computer. Built with Python + Streamlit.
 
 ## Què fa
 
