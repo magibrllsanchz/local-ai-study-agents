@@ -9,6 +9,8 @@ Les instruccions dels agents estan escrites en català. Quan l'idioma és el
 català no s'hi afegeix res: així el funcionament per defecte no canvia gens.
 """
 
+import json
+
 # --- 1. Idiomes disponibles ---
 # Codi de l'idioma -> nom, escrit en el mateix idioma (com als menús de les webs).
 LANGUAGES = {
@@ -40,6 +42,49 @@ def adapt_prompt(prompt: str, language: str) -> str:
     if name is None:
         return prompt
     return prompt.replace("en català", f"en {name}") + _response_rule(name)
+
+
+def prompt_for(prompt: str, translations: dict[str, str], language: str) -> str:
+    """Tria les instruccions d'un agent per a l'idioma escollit.
+
+    Si l'agent té les instruccions traduïdes a aquell idioma (per exemple,
+    al castellà), es fan servir. Si no, s'adapten les catalanes (adapt_prompt).
+    En català sempre es retornen les originals.
+    """
+    if language in translations:
+        return translations[language]
+    return adapt_prompt(prompt, language)
+
+
+def adapt_schema(schema: dict, language: str, descriptions: dict[str, dict[str, str]] | None = None) -> dict:
+    """Adapta a l'idioma escollit les descripcions d'un esquema JSON (Pydantic).
+
+    El model també llegeix les descripcions de l'esquema (per exemple,
+    «Enunciat de la pregunta, en català»): si són en català, tendeix a
+    respondre en català. Per això:
+      - si hi ha traduccions (descriptions = {idioma: {català: traducció}}),
+        es canvia cada descripció per la seva traducció;
+      - si no, només es canvia «en català» per l'idioma escollit.
+    En català l'esquema no canvia.
+    """
+    name = _LANGUAGE_NAMES.get(language)
+    if name is None:
+        return schema
+    translations = (descriptions or {}).get(language, {})
+
+    def translate(node):
+        """Recorre l'esquema (diccionaris i llistes) i tradueix les descripcions."""
+        if isinstance(node, dict):
+            return {
+                key: (translations.get(value, value.replace("en català", f"en {name}"))
+                      if key == "description" and isinstance(value, str) else translate(value))
+                for key, value in node.items()
+            }
+        if isinstance(node, list):
+            return [translate(item) for item in node]
+        return node
+
+    return translate(json.loads(json.dumps(schema)))  # còpia, per no tocar l'original
 
 
 def _response_rule(name: str) -> str:

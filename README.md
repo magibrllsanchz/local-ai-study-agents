@@ -143,6 +143,6 @@ Els documents de prova (apunts en TXT i PDF) són a `scripts/documents/`.
 
 - Els models petits cometen errors de català i, de vegades, s'inventen dades. Cal revisar les respostes.
 - La correcció de les preguntes obertes la fa el model i és només orientativa.
-- Les instruccions dels agents són en català. En anglès els agents responen bé, però en castellà el model de 4B de vegades barreja castellà i català (sobretot el corrector i l'examinador). Les proves s'han fet en català.
+- Les instruccions dels agents són en català i en castellà; en anglès es fan servir les catalanes amb una norma d'idioma. Les proves de qualitat s'han fet en català.
 - No hi ha memòria entre sessions: en tancar l'aplicació, la conversa es perd.
 - Els documents llargs es retallen (no hi ha cerca per fragments, RAG).

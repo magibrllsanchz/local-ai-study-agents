@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 import config
 from agents import AVAILABLE_AGENTS
-from core import activity_log, ollama_client
+from core import activity_log, languages, ollama_client
 from core.agent import Agent
 from core.documents import Document
 
@@ -90,6 +90,31 @@ Petició: "Fes-me un examen de la Segona Guerra Mundial" → steps: [examiner]
 Petició: "Posa'm preguntes sobre aquest document" (amb un document adjunt) → steps: [examiner]
 Petició: "Revisa aquest text: ..." → steps: [corrector]
 Petició: "1-b, 2-a, 3-c" (després de l'examinador) → steps: [examiner]"""
+
+
+# Missatge que rep cada agent (petició + tasca), en cada idioma. En català és
+# el de sempre. En castellà i anglès no es posa el nom de l'agent anterior,
+# perquè els noms dels agents són en català.
+AGENT_MESSAGE_TEXTS = {
+    "ca": {
+        "request": "Petició de l'estudiant: {request}\n\nLa teva tasca: {task}",
+        "previous": ("\n\nAbans, el {name} ha explicat a l'estudiant el següent. "
+                     "Fes-lo servir com a base, però adreça't a l'estudiant directament i no "
+                     "diguis que és un text que ell t'ha proporcionat:\n{fragment}"),
+    },
+    "es": {
+        "request": "Petición del estudiante: {request}\n\nTu tarea: {task}",
+        "previous": ("\n\nAntes, otro asistente le ha explicado al estudiante lo siguiente. "
+                     "Úsalo como base, pero dirígete directamente al estudiante y no digas "
+                     "que es un texto que te ha proporcionado:\n{fragment}"),
+    },
+    "en": {
+        "request": "Student's request: {request}\n\nYour task: {task}",
+        "previous": ("\n\nEarlier, another assistant explained the following to the student. "
+                     "Use it as a basis, but speak to the student directly and don't say "
+                     "it's a text they gave you:\n{fragment}"),
+    },
+}
 
 
 # =====================================================================
@@ -174,10 +199,15 @@ class Orchestrator:
                 f"L'estudiant ha adjuntat el document «{document.name}», que comença així: "
                 f"\"{document.text[:300]}...\"\n\n"
             )
+        # Les instruccions de l'orquestrador són en català i no es tradueixen
+        # (l'usuari no veu la decisió). Només es canvia «en català» per
+        # l'idioma escollit, perquè la tasca que escriu per a cada agent
+        # estigui en aquell idioma. En català no canvia res.
         messages = [
-            {"role": "system", "content": self.system_prompt},
+            {"role": "system", "content": languages.adapt_prompt(self.system_prompt, self.language)},
             {"role": "user", "content": f"{context}Petició: \"{request}\""},
         ]
+        schema = languages.adapt_schema(Plan.model_json_schema(), self.language)
 
         start = time.perf_counter()
         # Fins a 2 intents: si el primer JSON no és vàlid, es repeteix una vegada.
@@ -186,7 +216,7 @@ class Orchestrator:
                 result = ollama_client.chat(
                     messages,
                     model=self.model,
-                    response_format=Plan.model_json_schema(),
+                    response_format=schema,
                     options=config.ORCHESTRATOR_OPTIONS,
                 )
                 plan = Plan.model_validate_json(result.content)
@@ -284,15 +314,14 @@ class Orchestrator:
         if previous is None and len(request) > 0 and step.task.strip() == request.strip():
             return request
 
-        message = f"Petició de l'estudiant: {request}\n\nLa teva tasca: {step.task}"
+        # L'embolcall va en l'idioma escollit: si l'agent el rebés en català,
+        # tendiria a respondre en català.
+        texts = AGENT_MESSAGE_TEXTS.get(self.language, AGENT_MESSAGE_TEXTS["ca"])
+        message = texts["request"].format(request=request, task=step.task)
         if previous is not None and previous.content:
             fragment = previous.content[: config.PREVIOUS_RESULT_MAX_CHARS]
             name = AVAILABLE_AGENTS[previous.agent].INFO.name
-            message += (
-                f"\n\nAbans, el {name} ha explicat a l'estudiant el següent. "
-                f"Fes-lo servir com a base, però adreça't a l'estudiant directament i no "
-                f"diguis que és un text que ell t'ha proporcionat:\n{fragment}"
-            )
+            message += texts["previous"].format(name=name, fragment=fragment)
         return message
 
     # ---------- Pas 4: registrar ----------
@@ -345,8 +374,8 @@ class Orchestrator:
         """Fa que tots els agents responguin en l'idioma indicat ("ca", "es" o "en").
 
         No cal reiniciar la conversa: els agents continuen recordant-la i
-        simplement responen en l'idioma nou. La decisió de l'orquestrador no
-        canvia, perquè l'usuari no la veu i entén peticions en qualsevol idioma.
+        simplement responen en l'idioma nou. L'orquestrador continua decidint
+        amb les instruccions en català, però escriu les tasques en l'idioma nou.
         """
         self.language = language
         for agent in self.agents.values():

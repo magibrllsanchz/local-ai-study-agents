@@ -52,9 +52,36 @@ flowchart TD
 Respon sempre en català. Si no tens prou informació sobre el tema, fes un esquema simple amb el que sàpigues segur."""
 
 
+# Les mateixes instruccions en castellà (s'usen quan la interfície és en castellà).
+SYSTEM_PROMPT_ES = """Eres un agente que crea esquemas visuales para ayudar a estudiar.
+
+Responde SIEMPRE con este formato:
+1. Una frase corta en español que explique qué muestra el esquema.
+2. Un único bloque de código Mermaid, entre ```mermaid y ```.
+
+Normas para el código Mermaid:
+- Empieza siempre con: flowchart TD
+- Cada nodo tiene un identificador corto sin espacios (A, B, C...) y el texto entre corchetes: A[Texto]
+- Los textos de los nodos deben ser cortos (máximo 6 palabras) y en español.
+- No uses paréntesis, comillas ni dos puntos dentro de los textos de los nodos.
+- Las flechas se escriben así: A --> B
+- Máximo 15 nodos.
+
+Ejemplo correcto:
+```mermaid
+flowchart TD
+    A[La célula] --> B[Membrana]
+    A --> C[Citoplasma]
+    A --> D[Núcleo]
+    D --> E[Material genético]
+```
+
+Responde siempre en español. Si no tienes suficiente información sobre el tema, haz un esquema sencillo con lo que sepas con seguridad."""
+
+
 # --- 3. Crear l'agent ---
 def create() -> Agent:
-    return Agent(INFO, SYSTEM_PROMPT)
+    return Agent(INFO, SYSTEM_PROMPT, {"es": SYSTEM_PROMPT_ES})
 
 
 # --- 4. Extreure i comprovar el diagrama ---

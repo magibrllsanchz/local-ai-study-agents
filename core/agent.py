@@ -29,13 +29,24 @@ class AgentInfo:
     color: str        # color propi de l'agent (es fa servir a tota la interfície)
 
 
+# --- Avís del document adjunt, en cada idioma ---
+DOCUMENT_NOTE = {
+    "ca": "L'estudiant ha adjuntat el document «{name}». Fes servir aquest contingut:",
+    "es": "El estudiante ha adjuntado el documento «{name}». Usa este contenido:",
+    "en": 'The student has attached the document "{name}". Use this content:',
+}
+
+
 # --- L'agent ---
 class Agent:
     # __init__ s'executa en crear l'agent: guarda la identitat, les
     # instruccions i una conversa buida.
-    def __init__(self, info: AgentInfo, system_prompt: str):
+    def __init__(self, info: AgentInfo, system_prompt: str, translations: dict[str, str] | None = None):
         self.info = info
-        self.system_prompt = system_prompt
+        self.system_prompt = system_prompt  # instruccions en català
+        # Instruccions traduïdes: {"es": "..."}. Per als idiomes que no hi són,
+        # s'adapten les catalanes (vegeu core/languages.py).
+        self.translations = translations or {}
         # La conversa és una llista de missatges:
         # {"role": "user" o "assistant", "content": "text"}
         self.history: list[dict] = []
@@ -69,15 +80,13 @@ class Agent:
     # --- Preparar els missatges per al model ---
     def build_messages(self, system_prompt: str, user_message: str, document: Document | None) -> list[dict]:
         """Instruccions + conversa anterior + missatge nou (amb el document)."""
-        # Si l'idioma no és el català, s'adapten les instruccions a l'idioma
-        # escollit (en català no canvien gens).
-        system_prompt = languages.adapt_prompt(system_prompt, self.language)
+        # Instruccions de l'idioma escollit: les traduïdes, si n'hi ha, o les
+        # catalanes adaptades. En català no canvien gens.
+        system_prompt = languages.prompt_for(system_prompt, self.translations, self.language)
         content = user_message
         if document is not None:
-            content += (
-                f"\n\nL'estudiant ha adjuntat el document «{document.name}». "
-                f"Fes servir aquest contingut:\n<<<\n{document.text}\n>>>"
-            )
+            note = DOCUMENT_NOTE.get(self.language, DOCUMENT_NOTE["ca"]).format(name=document.name)
+            content += f"\n\n{note}\n<<<\n{document.text}\n>>>"
         # Recordatori d'idioma al final (només s'envia; no es desa a l'historial).
         content += languages.message_reminder(self.language)
         history = self._history_that_fits(system_prompt, content)

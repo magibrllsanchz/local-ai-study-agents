@@ -145,6 +145,6 @@ The code is commented in Catalan.
 
 - Small models make language mistakes and sometimes make up facts. Check the answers.
 - Open questions are marked by the model, so the marking is only approximate.
-- The agents' instructions are written in Catalan. In English the agents answer well, but in Spanish the 4B model sometimes mixes Spanish and Catalan (especially the proofreader and the examiner). Testing was done in Catalan.
+- The agents' instructions are written in Catalan and Spanish; in English the Catalan ones are used with a language rule. Quality testing was done in Catalan.
 - There is no memory between sessions: when you close the app, the conversation is lost.
 - Long documents are trimmed (there is no chunk search, RAG).

@@ -100,6 +100,45 @@ class Review(BaseModel):
     study_tip: str = Field(description="En una frase, quins temes hauria de repassar")
 
 
+# Descripcions dels esquemes traduïdes. El model les llegeix: si les rebés
+# en català, tendiria a escriure en català. En català no es fan servir.
+SCHEMA_DESCRIPTIONS = {
+    "es": {
+        "Enunciat de la pregunta, en català": "Enunciado de la pregunta, en español",
+        "Les quatre opcions, en ordre a, b, c, d, sense la lletra al davant":
+            "Las cuatro opciones, en orden a, b, c, d, sin la letra delante",
+        "Lletra de l'opció correcta": "Letra de la opción correcta",
+        "curta: es respon en 1-2 frases; desenvolupament: en un paràgraf":
+            "curta: se responde en 1-2 frases; desenvolupament: en un párrafo",
+        "Enunciat de la pregunta oberta, en català": "Enunciado de la pregunta abierta, en español",
+        "Punts clau que ha de contenir una bona resposta (1-3 frases)":
+            "Puntos clave que debe contener una buena respuesta (1-3 frases), en español",
+        "Número de la pregunta oberta": "Número de la pregunta abierta",
+        "Comentari breu per a l'estudiant (1-2 frases)": "Comentario breve para el estudiante (1-2 frases), en español",
+        "Número de la pregunta tipus test fallada": "Número de la pregunta tipo test fallada",
+        "Per què la resposta correcta és la bona (2-3 frases)":
+            "Por qué la respuesta correcta es la buena (2-3 frases), en español",
+        "En una frase, quins temes hauria de repassar": "En una frase y en español, qué temas debería repasar",
+    },
+    "en": {
+        "Enunciat de la pregunta, en català": "Question statement, in English",
+        "Les quatre opcions, en ordre a, b, c, d, sense la lletra al davant":
+            "The four options, in order a, b, c, d, without the letter in front",
+        "Lletra de l'opció correcta": "Letter of the correct option",
+        "curta: es respon en 1-2 frases; desenvolupament: en un paràgraf":
+            "curta: answered in 1-2 sentences; desenvolupament: answered in a paragraph",
+        "Enunciat de la pregunta oberta, en català": "Open question statement, in English",
+        "Punts clau que ha de contenir una bona resposta (1-3 frases)":
+            "Key points a good answer must contain (1-3 sentences), in English",
+        "Número de la pregunta oberta": "Number of the open question",
+        "Comentari breu per a l'estudiant (1-2 frases)": "Short comment for the student (1-2 sentences), in English",
+        "Número de la pregunta tipus test fallada": "Number of the multiple-choice question answered wrong",
+        "Per què la resposta correcta és la bona (2-3 frases)":
+            "Why the correct answer is right (2-3 sentences), in English",
+        "En una frase, quins temes hauria de repassar": "In one sentence and in English, which topics to review",
+    },
+}
+
 # Punts de cada veredicte d'una pregunta oberta (sobre 1).
 VERDICT_POINTS = {"correcta": 1.0, "parcial": 0.5, "incorrecta": 0.0}
 # Icones de la correcció, amb la sintaxi de Streamlit: ":color[:material/nom:]".
@@ -217,6 +256,66 @@ Rebràs dos tipus de preguntes:
 
 Sigues just: no premiïs respostes que no diuen res concret. Respon en català correcte."""
 
+# Les mateixes instruccions en castellà (s'usen quan la interfície és en castellà).
+# Els valors "correcta", "parcial" i "incorrecta" no es tradueixen: són els
+# que espera Python (i en castellà s'escriuen igual).
+SYSTEM_PROMPT_ES = """Eres un examinador que ayuda a estudiantes a comprobar qué saben de un tema.
+
+Crea preguntas sobre el tema que te pidan. Las hay de dos tipos:
+- Tipo test: exactamente cuatro opciones y solo una correcta. Las incorrectas deben ser plausibles, pero claramente falsas.
+- Abiertas, de dos tipos: de respuesta corta (se responde en 1-2 frases) o de desarrollo (se responde en un párrafo). Indica los puntos clave de una buena respuesta.
+
+Normas:
+- Si no te dicen cuántas ni de qué tipo, haz 3 preguntas tipo test y 1 de respuesta corta.
+- Haz preguntas de desarrollo solo si te las piden o si te piden un examen completo.
+- Si te piden solo un tipo, haz solo ese tipo.
+- Cada pregunta debe tratar un aspecto DIFERENTE del tema. No repitas preguntas ni hagas dos preguntas con la misma respuesta correcta.
+- Varía la posición de la respuesta correcta (no siempre la misma letra).
+- Si te pasan un texto o unos apuntes, haz las preguntas solo sobre ese contenido.
+- Pregunta solo cosas de las que estés seguro. No inventes información.
+- Escribe en español correcto."""
+
+REVIEW_PROMPT_ES = """Eres un examinador que corrige las respuestas de un estudiante.
+
+Recibirás dos tipos de preguntas:
+1. Preguntas tipo test falladas: la respuesta correcta ya está decidida y no tienes que discutirla. Explica brevemente por qué es la correcta.
+2. Preguntas abiertas: compara la respuesta del estudiante con los puntos clave.
+   - "correcta": contiene los puntos clave, aunque lo diga con otras palabras.
+   - "parcial": contiene una parte o tiene alguna imprecisión.
+   - "incorrecta": es equivocada, no responde a la pregunta o está vacía.
+   Da un comentario breve y concreto.
+
+Sé justo: no premies respuestas que no dicen nada concreto. Responde en español correcto."""
+
+# Textos que llegeix el model (no l'estudiant) quan corregeix o quan cal
+# tornar a fer el test, en cada idioma. En català són els de sempre.
+MODEL_TEXTS = {
+    "ca": {
+        "test_block": ("Pregunta {number} (tipus test, fallada): {question}\nOpcions: {options}\n"
+                       "L'estudiant ha respost: {given}\nResposta correcta: {right}"),
+        "open_block": ("Pregunta {number} (oberta, {kind}): {question}\nPunts clau: {key_points}\n"
+                       "Resposta de l'estudiant: {answer}"),
+        "duplicates": ("Les preguntes {numbers} repeteixen la resposta o l'enunciat d'una altra. "
+                       "Torna a fer el test sencer amb preguntes sobre aspectes diferents."),
+    },
+    "es": {
+        "test_block": ("Pregunta {number} (tipo test, fallada): {question}\nOpciones: {options}\n"
+                       "El estudiante ha respondido: {given}\nRespuesta correcta: {right}"),
+        "open_block": ("Pregunta {number} (abierta, {kind}): {question}\nPuntos clave: {key_points}\n"
+                       "Respuesta del estudiante: {answer}"),
+        "duplicates": ("Las preguntas {numbers} repiten la respuesta o el enunciado de otra. "
+                       "Vuelve a hacer el test entero con preguntas sobre aspectos diferentes."),
+    },
+    "en": {
+        "test_block": ("Question {number} (multiple choice, answered wrong): {question}\nOptions: {options}\n"
+                       "The student answered: {given}\nCorrect answer: {right}"),
+        "open_block": ("Question {number} (open, {kind}): {question}\nKey points: {key_points}\n"
+                       "Student's answer: {answer}"),
+        "duplicates": ("Questions {numbers} repeat the answer or the statement of another question. "
+                       "Write the whole quiz again with questions about different aspects."),
+    },
+}
+
 
 # Fórmules LaTeX dins del JSON: si el model escriu "\triangle" o "\frac"
 # amb una sola barra, el JSON ho llegeix com a tabulador (\t), salt de
@@ -251,7 +350,8 @@ def _normalize(text: str) -> str:
     text = unicodedata.normalize("NFKD", text.lower())
     text = "".join(ch for ch in text if not unicodedata.combining(ch))  # treu els accents
     text = re.sub(r"[^a-z0-9 ]+", " ", text)
-    text = re.sub(r"^(el|la|l|els|les|un|una|uns|unes) ", "", text.strip())
+    # Articles en català, castellà i anglès ("a" no, perquè en català és una preposició).
+    text = re.sub(r"^(el|la|l|els|les|un|una|uns|unes|los|las|unos|the|an) ", "", text.strip())
     return " ".join(text.split())
 
 
@@ -293,10 +393,16 @@ def extract_student_text(message: str) -> str:
     """Retorna només el que ha escrit l'estudiant.
 
     Si l'orquestrador ha afegit la tasca ("Petició de l'estudiant: ...
-    La teva tasca: ..."), en traiem la part de l'estudiant, perquè la tasca
-    o el text d'un altre agent podrien contenir números i lletres.
+    La teva tasca: ...", o el mateix en castellà o anglès), en traiem la
+    part de l'estudiant, perquè la tasca o el text d'un altre agent podrien
+    contenir números i lletres.
     """
-    match = re.match(r"Petició de l'estudiant: (.*?)\n\nLa teva tasca:", message, re.DOTALL)
+    match = re.match(
+        r"(?:Petició de l'estudiant|Petición del estudiante|Student's request): (.*?)"
+        r"\n\n(?:La teva tasca|Tu tarea|Your task):",
+        message,
+        re.DOTALL,
+    )
     return match.group(1) if match else message
 
 
@@ -354,7 +460,7 @@ def parse_answers(text: str, test_numbers: set[int], open_numbers: set[int]) -> 
 # per separar la generació, la correcció i l'explicació.
 class ExaminerAgent(Agent):
     def __init__(self):
-        super().__init__(INFO, SYSTEM_PROMPT)
+        super().__init__(INFO, SYSTEM_PROMPT, {"es": SYSTEM_PROMPT_ES})
         # Últim test que s'ha fet i que encara no s'ha corregit (o None).
         self.pending_quiz: Quiz | None = None
         # Dades de l'última generació i correcció, per a les proves automàtiques.
@@ -404,9 +510,11 @@ class ExaminerAgent(Agent):
 
         # Fins a 2 intents. Es repeteix si el JSON no és vàlid o si hi ha
         # preguntes repetides (en aquest cas, li diem quines són).
+        # L'esquema JSON també diu en quin idioma s'escriuen les preguntes.
+        schema = languages.adapt_schema(Quiz.model_json_schema(), self.language, SCHEMA_DESCRIPTIONS)
         for _attempt in range(2):
             stats["attempts"] += 1
-            result = ollama_client.chat(messages, model=model, response_format=Quiz.model_json_schema())
+            result = ollama_client.chat(messages, model=model, response_format=schema)
             totals["seconds"] += result.total_seconds
             totals["prompt"] += result.prompt_tokens
             totals["output"] += result.output_tokens
@@ -432,10 +540,7 @@ class ExaminerAgent(Agent):
             numbers = ", ".join(str(i + 1) for i in duplicates)
             messages = messages + [
                 {"role": "assistant", "content": result.content},
-                {"role": "user", "content": (
-                    f"Les preguntes {numbers} repeteixen la resposta o l'enunciat d'una altra. "
-                    "Torna a fer el test sencer amb preguntes sobre aspectes diferents."
-                )},
+                {"role": "user", "content": self._model_texts()["duplicates"].format(numbers=numbers)},
             ]
 
         if quiz is None:
@@ -448,9 +553,10 @@ class ExaminerAgent(Agent):
             quiz.test_questions = [q for i, q in enumerate(quiz.test_questions) if i not in duplicates]
             stats["duplicates_removed"] = len(duplicates)
 
-        # Netegem les opcions per si el model hi ha posat la lletra ("a) ...").
+        # Netegem les opcions per si el model hi ha posat la lletra ("a) ...",
+        # "D] ...", "(b) ...").
         for question in quiz.test_questions:
-            question.options = [re.sub(r"^\s*[a-dA-D]\s*[).:-]\s*", "", option) for option in question.options]
+            question.options = [re.sub(r"^\s*\(?[a-dA-D]\s*[).:\]-]\s*", "", option) for option in question.options]
 
         self.pending_quiz = quiz  # guardem les respostes correctes
         stats["num_test"] = len(quiz.test_questions)
@@ -463,6 +569,10 @@ class ExaminerAgent(Agent):
     def _texts(self) -> dict:
         """Textos de l'idioma actual (català si l'idioma és desconegut)."""
         return TEXTS.get(self.language, TEXTS["ca"])
+
+    def _model_texts(self) -> dict:
+        """Textos per al model en l'idioma actual (català si és desconegut)."""
+        return MODEL_TEXTS.get(self.language, MODEL_TEXTS["ca"])
 
     def _format_quiz(self, quiz: Quiz) -> str:
         """Converteix el test en text per a l'estudiant (sense les solucions)."""
@@ -503,9 +613,7 @@ class ExaminerAgent(Agent):
                 # rstrip(".") evita dos punts seguits si l'opció ja acaba en punt.
                 wrong = texts["wrong"].format(given=given_label.rstrip("."), right=f"{right}) {right_text}")
                 test_lines.append(f"- {ICON_WRONG} **{number}.** {wrong}")
-                # Al model li passem la resposta de l'estudiant en català (les seves instruccions ho són).
-                model_label = f"{given}) {question.options[LETTERS.index(given)]}" if given else "sense resposta"
-                test_mistakes.append((number, question, model_label))
+                test_mistakes.append((number, question, given_label))
 
         # 2b. Obertes sense resposta: incorrectes, sense cridar el model.
         answered_open = {n: q for n, q in opens.items() if n in answers}
@@ -582,35 +690,36 @@ class ExaminerAgent(Agent):
     def _review(self, test_mistakes, answered_open, answers, model):
         """Demana al model la correcció de les obertes i l'explicació dels
         errors de test. Retorna (Review o None si falla, ChatResult)."""
+        # Les dades de cada pregunta s'escriuen en l'idioma escollit: si li
+        # arribessin en català, el model tendiria a respondre en català.
+        model_texts = self._model_texts()
+        kinds = self._texts()["kinds"]
         blocks = []
         for number, question, given_label in test_mistakes:
             options = "; ".join(f"{l}) {o}" for l, o in zip(LETTERS, question.options))
             right_text = question.options[LETTERS.index(question.correct)]
-            blocks.append(
-                f"Pregunta {number} (tipus test, fallada): {question.question}\n"
-                f"Opcions: {options}\n"
-                f"L'estudiant ha respost: {given_label}\n"
-                f"Resposta correcta: {question.correct}) {right_text}"
-            )
+            blocks.append(model_texts["test_block"].format(
+                number=number, question=question.question, options=options,
+                given=given_label, right=f"{question.correct}) {right_text}",
+            ))
         for number, question in answered_open.items():
-            blocks.append(
-                f"Pregunta {number} (oberta, {OPEN_KIND_LABELS[question.kind]}): {question.question}\n"
-                f"Punts clau: {question.key_points}\n"
-                f"Resposta de l'estudiant: {answers[number]}"
-            )
+            blocks.append(model_texts["open_block"].format(
+                number=number, kind=kinds[question.kind], question=question.question,
+                key_points=question.key_points, answer=answers[number],
+            ))
         messages = [
-            # Instruccions adaptades a l'idioma escollit (en català no canvien).
-            {"role": "system", "content": languages.adapt_prompt(REVIEW_PROMPT, self.language)},
+            # Instruccions de l'idioma escollit: traduïdes (castellà) o adaptades.
+            {"role": "system", "content": languages.prompt_for(REVIEW_PROMPT, {"es": REVIEW_PROMPT_ES}, self.language)},
             {"role": "user", "content": "\n\n".join(blocks) + languages.message_reminder(self.language)},
         ]
 
         # Fins a 2 intents. Es repeteix si el JSON no és vàlid o si falta
         # la correcció d'alguna pregunta oberta.
         result, seconds = None, 0.0
+        # Esquema de la correcció, amb les descripcions en l'idioma escollit.
+        schema = languages.adapt_schema(Review.model_json_schema(), self.language, SCHEMA_DESCRIPTIONS)
         for _attempt in range(2):
-            result = ollama_client.chat(
-                messages, model=model, response_format=Review.model_json_schema(), options=GRADING_OPTIONS
-            )
+            result = ollama_client.chat(messages, model=model, response_format=schema, options=GRADING_OPTIONS)
             seconds += result.total_seconds  # sumem el temps de tots els intents
             result.total_seconds = seconds
             try:

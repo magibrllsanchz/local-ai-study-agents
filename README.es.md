@@ -141,6 +141,6 @@ El código está comentado en catalán.
 
 - Los modelos pequeños cometen errores de idioma y, a veces, se inventan datos. Hay que revisar las respuestas.
 - La corrección de las preguntas abiertas la hace el modelo y es solo orientativa.
-- Las instrucciones de los agentes están en catalán. En inglés los agentes responden bien, pero en español el modelo de 4B a veces mezcla español y catalán (sobre todo el corrector y el examinador). Las pruebas se han hecho en catalán.
+- Las instrucciones de los agentes están en catalán y en español; en inglés se usan las catalanas con una norma de idioma. Las pruebas de calidad se han hecho en catalán.
 - No hay memoria entre sesiones: al cerrar la aplicación, la conversación se pierde.
 - Los documentos largos se recortan (no hay búsqueda por fragmentos, RAG).
