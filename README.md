@@ -29,6 +29,8 @@ Tot funciona a l'ordinador: les peticions i els documents **no s'envien a intern
 
 ## Instal·lació
 
+> **Primera vegada?** Segueix el [tutorial d'instal·lació pas a pas](docs/installacio.md), amb els missatges que veuràs i solucions als problemes habituals. Aquí en tens el resum:
+
 1. Descarrega aquest projecte (botó *Code → Download ZIP* a GitHub) i descomprimeix-lo.
 2. Fes doble clic a **`instal·lar.bat`**. Aquest fitxer:
    - comprova que tens Python i Ollama (i, si falta alguna cosa, t'explica què has de fer);

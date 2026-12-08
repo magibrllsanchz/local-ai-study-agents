@@ -29,6 +29,8 @@ Todo funciona en tu ordenador: las peticiones y los documentos **no se envían a
 
 ## Instalación
 
+> **¿Primera vez?** Sigue el [tutorial de instalación paso a paso](docs/instalacion.md), con los mensajes que verás y soluciones a los problemas habituales. Aquí tienes el resumen:
+
 1. Descarga este proyecto (botón *Code → Download ZIP* en GitHub) y descomprímelo.
 2. Haz doble clic en **`instal·lar.bat`** (los mensajes del instalador están en catalán). Este archivo:
    - comprueba que tienes Python y Ollama (y, si falta algo, te explica qué hacer);

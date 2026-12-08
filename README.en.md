@@ -29,6 +29,8 @@ Everything runs on your computer: requests and documents are **not sent to the i
 
 ## Installation
 
+> **First time?** Follow the [step-by-step installation tutorial](docs/installation.md), with the messages you'll see and fixes for common problems. Here's the summary:
+
 1. Download this project (*Code → Download ZIP* on GitHub) and unzip it.
 2. Double-click **`instal·lar.bat`** (the installer messages are in Catalan). This file:
    - checks that you have Python and Ollama (and, if something is missing, tells you what to do);
