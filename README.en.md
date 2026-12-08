@@ -6,6 +6,8 @@ Local AI agents to help you study.
 
 Local multi-agent AI study assistant: an orchestrator chooses between a tutor, an examiner, a diagram maker and a text corrector to help you study. Runs locally with Ollama and open models (default: qwen3.5:4b), so your questions and notes stay on your computer. Built with Python + Streamlit.
 
+![Study agents start screen](docs/img/inici_en.png)
+
 ## What it does
 
 You type a request and an **orchestrator** decides which specialists should take part (at most three, one after another):
@@ -20,6 +22,30 @@ You type a request and an **orchestrator** decides which specialists should take
 You can also attach your notes as **TXT or PDF** so the agent works from that content.
 
 Everything runs on your computer: requests and documents are **not sent to the internet**. You only need a connection to install the program.
+
+## Screenshots
+
+**While it works: the orchestrator has chosen the tutor and you can see each specialist's status.**
+
+![While it works: the orchestrator has chosen the tutor and you can see each specialist's status.](docs/img/progres_en.png)
+
+**The tutor's answer.**
+
+![The tutor's answer.](docs/img/tutor_en.png)
+
+**The diagram agent draws the diagram without an internet connection.**
+
+![The diagram agent draws the diagram without an internet connection.](docs/img/diagrama_en.png)
+
+**The examiner marks a quiz: the program compares the letters and the model explains the mistakes.**
+
+![The examiner marks a quiz: the program compares the letters and the model explains the mistakes.](docs/img/examen_en.png)
+
+**Language selector: Catalan, Spanish and English.**
+
+![Language selector: Catalan, Spanish and English.](docs/img/idioma.png)
+
+*Screenshots taken with the `qwen3.5:4b` model on a computer without a dedicated graphics card; the answers are real and may contain mistakes.*
 
 ## Requirements
 
@@ -119,6 +145,6 @@ The code is commented in Catalan.
 
 - Small models make language mistakes and sometimes make up facts. Check the answers.
 - Open questions are marked by the model, so the marking is only approximate.
-- The agents' instructions are written in Catalan. In English the agents answer well, but in Spanish the 4B model sometimes mixes Spanish and Catalan (especially the proofreader). Testing was done in Catalan.
+- The agents' instructions are written in Catalan. In English the agents answer well, but in Spanish the 4B model sometimes mixes Spanish and Catalan (especially the proofreader and the examiner). Testing was done in Catalan.
 - There is no memory between sessions: when you close the app, the conversation is lost.
 - Long documents are trimmed (there is no chunk search, RAG).

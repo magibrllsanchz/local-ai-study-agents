@@ -6,6 +6,8 @@ Agentes de IA locales para ayudarte a estudiar.
 
 Sistema de inteligencia artificial local basado en una arquitectura multiagente, con distintos agentes especializados que colaboran entre sí para facilitar y mejorar el proceso de estudio. Funciona con modelos de lenguaje locales y está pensado para ofrecer herramientas de aprendizaje de forma privada y personalizada.
 
+![Pantalla de inicio de Agentes de estudio](docs/img/inici_es.png)
+
 ## Qué hace
 
 Escribes una petición y un **orquestador** decide qué especialistas deben intervenir (como máximo tres, uno detrás de otro):
@@ -20,6 +22,26 @@ Escribes una petición y un **orquestador** decide qué especialistas deben inte
 También puedes adjuntar tus apuntes en **TXT o PDF** para que el agente trabaje a partir de ese contenido.
 
 Todo funciona en tu ordenador: las peticiones y los documentos **no se envían a internet**. Solo hace falta conexión para instalar el programa.
+
+## Capturas de pantalla
+
+**Mientras trabaja: el orquestador ha elegido al tutor y se ve el estado de cada especialista.**
+
+![Mientras trabaja: el orquestador ha elegido al tutor y se ve el estado de cada especialista.](docs/img/progres_es.png)
+
+**Respuesta del tutor didáctico.**
+
+![Respuesta del tutor didáctico.](docs/img/tutor_es.png)
+
+**El agente de diagramas dibuja el esquema sin conexión a internet.**
+
+![El agente de diagramas dibuja el esquema sin conexión a internet.](docs/img/diagrama_es.png)
+
+**Selector de idioma: catalán, español e inglés.**
+
+![Selector de idioma: catalán, español e inglés.](docs/img/idioma.png)
+
+*Capturas hechas con el modelo `qwen3.5:4b` en un ordenador sin tarjeta gráfica dedicada; las respuestas son reales y pueden contener errores.*
 
 ## Requisitos
 
@@ -119,6 +141,6 @@ El código está comentado en catalán.
 
 - Los modelos pequeños cometen errores de idioma y, a veces, se inventan datos. Hay que revisar las respuestas.
 - La corrección de las preguntas abiertas la hace el modelo y es solo orientativa.
-- Las instrucciones de los agentes están en catalán. En inglés los agentes responden bien, pero en español el modelo de 4B a veces mezcla español y catalán (sobre todo el agente corrector). Las pruebas se han hecho en catalán.
+- Las instrucciones de los agentes están en catalán. En inglés los agentes responden bien, pero en español el modelo de 4B a veces mezcla español y catalán (sobre todo el corrector y el examinador). Las pruebas se han hecho en catalán.
 - No hay memoria entre sesiones: al cerrar la aplicación, la conversación se pierde.
 - Los documentos largos se recortan (no hay búsqueda por fragmentos, RAG).

@@ -500,7 +500,8 @@ class ExaminerAgent(Agent):
                 test_lines.append(f"- {ICON_RIGHT} **{number}.** {right}) {right_text}")
             else:
                 given_label = f"{given}) {question.options[LETTERS.index(given)]}" if given else texts["no_answer"]
-                wrong = texts["wrong"].format(given=given_label, right=f"{right}) {right_text}")
+                # rstrip(".") evita dos punts seguits si l'opció ja acaba en punt.
+                wrong = texts["wrong"].format(given=given_label.rstrip("."), right=f"{right}) {right_text}")
                 test_lines.append(f"- {ICON_WRONG} **{number}.** {wrong}")
                 # Al model li passem la resposta de l'estudiant en català (les seves instruccions ho són).
                 model_label = f"{given}) {question.options[LETTERS.index(given)]}" if given else "sense resposta"

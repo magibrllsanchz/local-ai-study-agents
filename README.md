@@ -6,6 +6,8 @@ Agents d'IA locals per ajudar a estudiar.
 
 Sistema d'intel·ligència artificial local basat en una arquitectura multiagent, amb diferents agents especialitzats que col·laboren entre si per facilitar i millorar el procés d'estudi dels estudiants. Desenvolupat amb models de llenguatge locals i dissenyat per oferir eines d'aprenentatge de manera privada i personalitzada.
 
+![Pantalla d'inici d'Agents d'estudi](docs/img/inici_ca.png)
+
 ## Què fa
 
 Escrius una petició i un **orquestrador** decideix quins especialistes hi han d'intervenir (com a màxim tres, un darrere l'altre):
@@ -20,6 +22,30 @@ Escrius una petició i un **orquestrador** decideix quins especialistes hi han d
 També pots adjuntar els teus apunts en **TXT o PDF** perquè l'agent treballi a partir d'aquell contingut.
 
 Tot funciona a l'ordinador: les peticions i els documents **no s'envien a internet**. Només cal connexió per instal·lar el programa.
+
+## Captures de pantalla
+
+**Mentre treballa: l'orquestrador ha triat el tutor i es veu l'estat de cada especialista.**
+
+![Mentre treballa: l'orquestrador ha triat el tutor i es veu l'estat de cada especialista.](docs/img/progres_ca.png)
+
+**Resposta del tutor didàctic.**
+
+![Resposta del tutor didàctic.](docs/img/tutor_ca.png)
+
+**L'agent de diagrames dibuixa l'esquema sense connexió a internet.**
+
+![L'agent de diagrames dibuixa l'esquema sense connexió a internet.](docs/img/diagrama_ca.png)
+
+**L'examinador corregeix un test: el programa compara les lletres i el model n'explica els errors.**
+
+![L'examinador corregeix un test: el programa compara les lletres i el model n'explica els errors.](docs/img/examen_ca.png)
+
+**Selector d'idioma: català, castellà i anglès.**
+
+![Selector d'idioma: català, castellà i anglès.](docs/img/idioma.png)
+
+*Captures fetes amb el model `qwen3.5:4b` en un ordinador sense gràfica dedicada; les respostes són reals i poden contenir errors.*
 
 ## Requisits
 
@@ -117,6 +143,6 @@ Els documents de prova (apunts en TXT i PDF) són a `scripts/documents/`.
 
 - Els models petits cometen errors de català i, de vegades, s'inventen dades. Cal revisar les respostes.
 - La correcció de les preguntes obertes la fa el model i és només orientativa.
-- Les instruccions dels agents són en català. En anglès els agents responen bé, però en castellà el model de 4B de vegades barreja castellà i català (sobretot l'agent corrector). Les proves s'han fet en català.
+- Les instruccions dels agents són en català. En anglès els agents responen bé, però en castellà el model de 4B de vegades barreja castellà i català (sobretot el corrector i l'examinador). Les proves s'han fet en català.
 - No hi ha memòria entre sessions: en tancar l'aplicació, la conversa es perd.
 - Els documents llargs es retallen (no hi ha cerca per fragments, RAG).

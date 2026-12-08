@@ -127,12 +127,22 @@ if page == "log":
 # =====================================================================
 # 5. PÀGINA: CONVERSA
 # =====================================================================
-# 5.1 Pantalla d'inici amb suggeriments (només si encara no hi ha conversa).
+# 5.1 Llegim primer si hi ha una petició nova: escrita a la caixa de text o
+# un suggeriment clicat. La caixa de text sempre surt a baix de tot, encara
+# que es cridi aquí; la llegim abans perquè, si l'usuari acaba d'escriure,
+# no s'ha de mostrar la pantalla d'inici a sobre de la conversa.
+submission = st.chat_input(
+    t("chat_placeholder"),
+    accept_file=True,
+    file_type=documents.ACCEPTED_TYPES,
+)
 # En clicar un suggeriment, on_click en desa el text a "pending_request" i
-# Streamlit torna a executar el fitxer: aleshores ja no es mostra la
-# pantalla d'inici i la petició es processa com si s'hagués escrit.
+# Streamlit torna a executar el fitxer.
 suggestion = st.session_state.pop("pending_request", None)
-if not st.session_state.messages and suggestion is None:
+
+# 5.2 Pantalla d'inici amb suggeriments (només si encara no hi ha conversa
+# ni cap petició nova).
+if not st.session_state.messages and suggestion is None and not submission:
     components.welcome()
     columns = st.columns(2, gap="small")
     for index, (key, text) in enumerate(suggestions()):
@@ -147,7 +157,7 @@ if not st.session_state.messages and suggestion is None:
             kwargs={"pending_request": text},
         )
 
-# 5.2 Mostrem els missatges anteriors
+# 5.3 Mostrem els missatges anteriors
 for message in st.session_state.messages:
     if message["role"] == "user":
         with st.chat_message("user", avatar=":material/person:"):
@@ -156,12 +166,7 @@ for message in st.session_state.messages:
         with st.chat_message("assistant", avatar=":material/hub:"):
             components.render_assistant_message(message)
 
-# 5.3 Nova petició: escrita (amb un document opcional) o un suggeriment clicat
-submission = st.chat_input(
-    t("chat_placeholder"),
-    accept_file=True,
-    file_type=documents.ACCEPTED_TYPES,
-)
+# 5.4 Nova petició: escrita (amb un document opcional) o un suggeriment clicat
 request, document = None, None
 if submission:
     request = submission.text.strip()
